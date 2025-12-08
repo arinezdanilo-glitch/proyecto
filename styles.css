@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
 
-/* --- 1. LO BÁSICO PARA EMPEZAR --- */
 * {
     margin: 0;
     padding: 0;
@@ -31,7 +30,7 @@ a {
     min-height: 100vh;
 }
 
-/* --- 2. BARRA SUPERIOR (TOPBAR) MEJORADA --- */
+/* --- 2. BARRA SUPERIOR (TOPBAR) --- */
 .topbar {
     grid-column: 2/-1;
     display: flex;
