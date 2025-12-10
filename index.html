@@ -23,8 +23,8 @@
                     </div>
                 </div>
                 <div class="buttons-user">
-                    <a href="https://www.spotify.com/signup" class="btn-register">Registrarte</a>
-                    <a href="https://accounts.spotify.com/en/login" class="btn-login btn-full">Iniciar sesión</a>
+                    <button class="btn-register" id="btn-register-open">Registrarte</button>
+                    <button class="btn-login btn-full" id="btn-login-open">Iniciar sesión</button>
                 </div>
             </div>
             
@@ -40,16 +40,24 @@
                         </svg>
                     </a>
                 </div>
+
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="¿Qué quieres escuchar?" />
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                </div>
+                
                 <ul class="nav-main">
                     <li><a href="#"><i class="fa-solid fa-house"></i>Inicio</a></li>
-                    <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i>Buscar</a></li>
-                    <li><a href="#"><i class="fa-solid fa-bookmark"></i>Tu biblioteca</a></li>
                 </ul>
+                <a href="https://www.spotify.com/bo/premium/" target="_blank">
+    <button class="btn-premium-explore">Explorar Premium</button>
+</a>
 
-                <div class="extra-options">
-                    <button class="btn-create-list"><i class="fa-solid fa-plus"></i>Crear Lista</button>
-                    <button class="btn-favorite-songs"><i class="fa-solid fa-heart"></i>Canciones que te gustan</button>
-                </div>
+                
+                <div class="sidebar-mini-cards" id="mini-cards-container">
+                    </div>
+
+                <div class="spacer-flex"></div>
 
                 <div class="container-links">
                     <div class="container-links-legal">
@@ -101,7 +109,6 @@
                                 <p>High-Energy Pop-Punk: Green Day's Top Tracks to Power Your Office Hours</p>
                             </div>
                         </div>
-                        
                         <div class="card-concentracion">
                             <div class="card">
                                 <div class="card-img">
@@ -112,7 +119,6 @@
                                 <p>Billie Jean, Thriller & More: The Essential Michael Jackson Jams for Focus.</p>
                             </div>
                         </div>
-                        
                         <div class="card-concentracion">
                             <div class="card">
                                 <div class="card-img">
@@ -123,7 +129,6 @@
                                 <p>'90s Pop Icons: Backstreet Boys' Greatest Hits for Your Nostalgia Workday</p>
                             </div>
                         </div>
-                        
                         <div class="card-concentracion">
                             <div class="card">
                                 <div class="card-img">
@@ -134,7 +139,6 @@
                                 <p>Relaxing Accordion: Grupo Frontera Hits for Concentration.</p>
                             </div>
                         </div>
-                        
                         <div class="card-concentracion">
                             <div class="card">
                                 <div class="card-img">
@@ -145,6 +149,7 @@
                                 <p>Focus with deep techno and tech house.</p>
                             </div>
                         </div>
+                        
                     </div>
                 </div>
                 
@@ -173,18 +178,16 @@
                                 <p>New music from Metro Boomin, NLE Choppa and Rae Sremmurd.</p>
                             </div>
                         </div>
-                        
                         <div class="card-spotify-playlists">
                             <div class="card">
                                 <div class="card-img">
                                     <img src="img/spotify playlists/all out.jpg" alt="All Out 2010s"/>
                                 </div>
-                                <audio controls src="audio/Top 10 Best Songs of 2010  Do You Remember These Hits_.mp3" class="audio-track"></audio>
+                                <audio controls src="audio/Top 10 Best Songs of 2010  Do You Remember These Hits_.mp3" class="audio-track"></audio>
                                 <h2>All Out 2010s</h2>
                                 <p>The biggest songs of the 2010s.</p>
                             </div>
                         </div>
-                        
                         <div class="card-spotify-playlists">
                             <div class="card">
                                 <div class="card-img">
@@ -195,7 +198,6 @@
                                 <p>Rock legends & epic songs that continue to inspire generations. Cover: Foo Fighters</p>
                             </div>
                         </div>
-                        
                         <div class="card-spotify-playlists">
                             <div class="card">
                                 <div class="card-img">
@@ -206,7 +208,6 @@
                                 <p>Kick back to the best new and recent chill hits</p>
                             </div>
                         </div>
-                        
                         <div class="card-spotify-playlists">
                             <div class="card">
                                 <div class="card-img">
@@ -217,7 +218,6 @@
                                 <p>Today's top Latin hits, elevando nuestra música. Cover: Yandel & Feid</p>
                             </div>
                         </div>
-                        
                         <div class="card-spotify-playlists">
                             <div class="card">
                                 <div class="card-img">
@@ -228,6 +228,7 @@
                                 <p>A mega mix of 75 favorites from the last few years!</p>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -264,7 +265,7 @@
                         <a href="https://www.facebook.com/Spotify/" class="container-icon" title="Facebook">
                             <i class="fa-brands fa-facebook"></i>
                         </a>
-                    </div>  
+                    </div> 
                 </div>
 
                 <div class="copyright">
@@ -273,6 +274,31 @@
             </footer>
         </main>
 
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button"></span>
+                <h2>Spotify</h2> 
+
+                <form id="register-form" class="auth-form">
+                    <h3>Registrarse</h3>
+                    <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                    <input type="password" id="register-password" placeholder="Contraseña" required>
+                    <input type="text" id="register-username" placeholder="Nombre de usuario" required>
+                    <button type="submit" class="btn-full">Crear Cuenta</button>
+                    <p>¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+                    <p id="register-message" class="message"></p>
+                </form>
+
+                <form id="login-form" class="auth-form" style="display:none;">
+                    <h3>Iniciar Sesión</h3>
+                    <input type="text" id="login-identifier" placeholder="Correo o Nombre de usuario" required>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                    <button type="submit" class="btn-full">Entrar</button>
+                    <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                    <p id="login-message" class="message"></p>
+                </form>
+            </div>
+        </div>
         <script src="https://kit.fontawesome.com/fcac0813de.js" crossorigin="anonymous"></script>
         <script src="script.js"></script>
     </body>
